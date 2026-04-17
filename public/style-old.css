@@ -1,0 +1,393 @@
+/* ------------------------------
+   Futuristic AURA Full CSS + Typing Dots
+--------------------------------*/
+
+:root{
+  --bg:#0f1226;
+  --panel:#121322;
+  --neon:linear-gradient(90deg,#7afcff,#7d5cff);
+  --glass: rgba(255,255,255,0.03);
+  --glow-color:#7afcff;
+  --user-glow:#7d5cff;
+}
+
+*{box-sizing:border-box;font-family:Orbitron,Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+
+html,body{
+  height:100%;
+  margin:0;
+  background:radial-gradient(800px 300px at 10% 10%, rgba(125,92,255,0.12), transparent), linear-gradient(180deg,#0b0d18,#0f1226);
+  color:#e6eef8;
+  overflow:hidden;
+}
+
+.app{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  width:100vw;
+  max-width:1400px;
+  margin:auto;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(2,6,23,0.7);
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px;
+  background:var(--panel);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand h1{
+  margin:0;
+  font-size:1.6rem;
+  letter-spacing:1px;
+  color:var(--glow-color);
+  text-shadow:0 0 8px var(--glow-color), 0 0 16px rgba(122,252,255,0.6);
+}
+
+.orb{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:conic-gradient(#7afcff,#7d5cff,#c27bff);
+  box-shadow:0 6px 30px rgba(125,92,255,0.18), inset 0 -8px 30px rgba(255,255,255,0.06);
+  animation: orbGlow 3s linear infinite alternate;
+}
+
+@keyframes orbGlow{
+  0%{box-shadow:0 6px 30px rgba(125,92,255,0.18), inset 0 -8px 30px rgba(255,255,255,0.06);}
+  50%{box-shadow:0 6px 45px rgba(125,92,255,0.28), inset 0 -8px 45px rgba(255,255,255,0.1);}
+  100%{box-shadow:0 6px 30px rgba(125,92,255,0.18), inset 0 -8px 30px rgba(255,255,255,0.06);}
+}
+
+.controls button{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:#bcd3ff;
+  padding:8px 10px;
+  border-radius:8px;
+  margin-left:8px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.controls button:hover{
+  box-shadow:0 0 12px var(--glow-color);
+  transform:scale(1.05);
+}
+
+.main{
+  display:flex;
+  flex:1;
+  gap:18px;
+  padding:20px;
+  overflow:hidden;
+}
+
+.left-panel{
+  width:300px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.memory-card{
+  background:var(--glass);
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.03);
+  min-height:150px;
+  overflow:auto;
+  color:#dbe9ff;
+  font-size:0.9rem;
+  text-shadow:0 0 3px rgba(122,252,255,0.3);
+}
+
+.memory-card h3{
+  margin:0 0 8px 0;
+  color:var(--glow-color);
+  text-shadow:0 0 6px var(--glow-color);
+}
+.memory-item {
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, #7afcff11, #7d5cff11);
+  border-left: 3px solid #7afcff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #dbe9ff;
+}
+
+.memory-item:hover {
+  background: linear-gradient(90deg, #7afcff33, #7d5cff33);
+  box-shadow: 0 0 12px #7afcff;
+  transform: translateX(4px);
+}
+
+
+.quick-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.quick-actions button{
+  flex:1 1 calc(50% - 8px);
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.03);
+  padding:10px;
+  border-radius:10px;
+  color:#dbe9ff;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.quick-actions button:hover{
+  box-shadow:0 0 10px var(--glow-color);
+  transform:scale(1.05);
+}
+
+/* Chat Panel */
+.chat-panel{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+}
+
+.chat{
+  flex:1;
+  padding:18px;
+  border-radius:12px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(122,252,255,0.3) transparent;
+}
+
+.chat::-webkit-scrollbar{width:8px}
+.chat::-webkit-scrollbar-thumb{background:rgba(122,252,255,0.3);border-radius:4px}
+.chat::-webkit-scrollbar-track{background:transparent}
+
+/* Message Bubbles */
+.msg{
+  max-width:75%;
+  padding:14px 18px;
+  border-radius:16px;
+  line-height:1.5;
+  word-wrap:break-word;
+  opacity:0;
+  animation: fadeIn 0.4s ease forwards;
+  position:relative;
+  font-family:'Orbitron', sans-serif;
+  letter-spacing:0.5px;
+  font-size:0.95rem;
+}
+
+/* Bot message */
+.msg.bot{
+  align-self:flex-start;
+  background:linear-gradient(180deg, rgba(125,92,255,0.2), rgba(125,92,255,0.05));
+  color:#fff;
+  text-shadow:0 0 6px #7afcff, 0 0 12px #7d5cff;
+  border-left:4px solid #7afcff;
+  box-shadow:0 0 6px rgba(122,252,255,0.2);
+}
+
+/* User message */
+.msg.user{
+  align-self:flex-end;
+  background:linear-gradient(90deg, #7afcff33, #7d5cff33);
+  color:#030416;
+  text-shadow:0 0 4px #7afcff;
+  border-right:4px solid #7d5cff;
+  box-shadow:0 0 6px rgba(125,92,255,0.2);
+}
+
+/* Typing animation bubble */
+.msg.typing{
+  align-self:flex-start;
+  background:linear-gradient(180deg, rgba(125,92,255,0.15), rgba(125,92,255,0.05));
+  border-left:4px solid #7afcff;
+  padding:14px 18px;
+  border-radius:16px;
+  position:relative;
+  display:flex;
+  gap:4px;
+  width:60px;
+  justify-content:center;
+  height:20px;
+}
+
+.msg.typing span{
+  display:inline-block;
+  width:6px;
+  height:6px;
+  background:#7afcff;
+  border-radius:50%;
+  animation: bounce 1s infinite;
+}
+
+.msg.typing span:nth-child(2){animation-delay:0.2s;}
+.msg.typing span:nth-child(3){animation-delay:0.4s;}
+
+@keyframes bounce{
+  0%,80%,100%{transform:scale(0);}
+  40%{transform:scale(1);}
+}
+
+/* Composer */
+.composer{
+  display:flex;
+  gap:8px;
+  padding:10px;
+  background:transparent;
+}
+
+.composer input{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  color:#e6eef8;
+  outline:none;
+  text-shadow:0 0 4px var(--glow-color);
+}
+
+.composer button{
+  padding:10px 14px;
+  border-radius:10px;
+  border:none;
+  background:var(--neon);
+  color:#05060b;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.composer button:hover{
+  box-shadow:0 0 20px var(--glow-color);
+  transform:scale(1.1);
+}
+
+/* Wave bar animation */
+.wave{
+  height:6px;
+  background:linear-gradient(90deg, rgba(122,252,255,0.6), rgba(125,92,255,0.6));
+  border-radius:6px;
+  margin-top:6px;
+  transform-origin:left;
+  animation:wave 2s linear infinite;
+}
+
+@keyframes wave{
+  0%{transform:scaleX(0.2)}
+  50%{transform:scaleX(1)}
+  100%{transform:scaleX(0.2)}
+}
+
+.footer{
+  padding:12px;
+  text-align:center;
+  color:#8fa6d6;
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+
+/* Fade-in messages */
+@keyframes fadeIn{
+  0%{opacity:0;transform:translateY(6px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+
+/* Responsive */
+@media(max-width:1024px){
+  .main{flex-direction:column;gap:12px}
+  .left-panel{width:100%}
+  .chat-panel{flex:1}
+}
+
+/* Recall Indicator Styles */
+.recall-indicator {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 12px;
+}
+
+.recall-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #888;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.recall-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6366f1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Recall Indicator Styles */
+.recall-indicator {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 10px;
+}
+
+.recall-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.recall-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7c3aed;
+  animation: recallPulse 2s ease-in-out infinite;
+}
+
+@keyframes recallPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.message.aura.proactive {
+  border-left: 2px solid rgba(124, 58, 237, 0.4);
+}

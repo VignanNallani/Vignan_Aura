@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AURA — Memory Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Navigation -->
+    <header class="dashboard-header">
+      <div class="nav-left">
+        <div class="aura-logo">
+          <div class="logo-circle"></div>
+          <span class="logo-text">A</span>
+        </div>
+        <h1>AURA</h1>
+      </div>
+      
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="memories">Memories</button>
+        <button class="tab-btn" data-tab="search">Search</button>
+        <button class="tab-btn" data-tab="analytics">Analytics</button>
+        <button class="tab-btn" data-tab="graph">Graph</button>
+      </nav>
+      
+      <div class="nav-right">
+        <div class="user-info">
+          <span id="userName">User</span>
+          <div class="user-avatar" id="userAvatar"></div>
+        </div>
+        <button id="backToChatBtn" class="header-btn">Back to Chat</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      <!-- Memories Tab -->
+      <div id="memoriesTab" class="tab-content active">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>Sentiment</label>
+            <select id="sentimentFilter">
+              <option value="all">All</option>
+              <option value="positive">Positive</option>
+              <option value="neutral">Neutral</option>
+              <option value="negative">Negative</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Importance</label>
+            <select id="importanceFilter">
+              <option value="all">All</option>
+              <option value="high">High (4-5)</option>
+              <option value="medium">Medium (2-3)</option>
+              <option value="low">Low (1)</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Sort</label>
+            <select id="sortFilter">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="important">Most Important</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Memory Cards Grid -->
+        <div id="memoriesGrid" class="memories-grid">
+          <!-- Memory cards will be inserted here -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="load-more-container">
+          <button id="loadMoreBtn" class="btn-primary">Load More</button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="memoriesEmptyState" class="empty-state" style="display: none;">
+          <div class="aura-logo">
+            <div class="logo-circle"></div>
+            <span class="logo-text">A</span>
+          </div>
+          <h2>No memories yet</h2>
+          <p>Start chatting with AURA to build your memory bank</p>
+          <button class="btn-primary" onclick="window.location.href='/'">Start Chatting</button>
+        </div>
+      </div>
+
+      <!-- Search Tab -->
+      <div id="searchTab" class="tab-content">
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Search your memories..."
+              class="search-input"
+            />
+            <button id="searchBtn" class="search-btn">🔍</button>
+          </div>
+        </div>
+
+        <div id="searchResults" class="search-results">
+          <!-- Search results will be inserted here -->
+        </div>
+
+        <div id="searchEmptyState" class="empty-state" style="display: none;">
+          <h2>No results found</h2>
+          <p>Try different keywords or check your spelling</p>
+        </div>
+      </div>
+
+      <!-- Analytics Tab -->
+      <div id="analyticsTab" class="tab-content">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="totalMemoriesStat">0</div>
+            <div class="stat-label">memories stored</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="weekMemoriesStat">0</div>
+            <div class="stat-label">this week</div>
+            <div class="stat-delta" id="weekDelta">+0%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="peopleTrackedStat">0</div>
+            <div class="stat-label">people tracked</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="avgImportanceStat">0.0</div>
+            <div class="stat-label">avg importance</div>
+            <div class="stat-max">/ 5.0</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <div class="chart-container">
+            <h3>Memories Over Time</h3>
+            <canvas id="memoriesTimeChart"></canvas>
+          </div>
+          
+          <div class="chart-container">
+            <h3>Sentiment Breakdown</h3>
+            <canvas id="sentimentChart"></canvas>
+          </div>
+          
+          <div class="chart-container">
+            <h3>Top 10 Tags</h3>
+            <canvas id="tagsChart"></canvas>
+          </div>
+          
+          <div class="chart-container">
+            <h3>Importance Distribution</h3>
+            <canvas id="importanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graph Tab -->
+      <div id="graphTab" class="tab-content">
+        <div class="graph-controls">
+          <button id="zoomInBtn" class="graph-btn">+</button>
+          <button id="zoomOutBtn" class="graph-btn">-</button>
+          <button id="resetGraphBtn" class="graph-btn">Reset</button>
+          <button id="fitGraphBtn" class="graph-btn">Fit to Screen</button>
+        </div>
+        
+        <div id="graphContainer" class="graph-container">
+          <!-- D3.js graph will be rendered here -->
+        </div>
+        
+        <div id="graphLoading" class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading memory graph...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Settings Modal (same as chat) -->
+    <div id="settingsModal" class="modal" style="display: none;">
+      <div class="modal-overlay"></div>
+      <div class="modal-content settings-modal">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button id="closeSettingsBtn" class="modal-close">×</button>
+        </div>
+        <div class="modal-body">
+          <!-- Settings content (same as chat) -->
+        </div>
+        <div class="modal-footer">
+          <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Memory Detail Modal -->
+    <div id="memoryModal" class="modal" style="display: none;">
+      <div class="modal-overlay"></div>
+      <div class="modal-content memory-modal">
+        <div class="modal-header">
+          <h2>Memory Details</h2>
+          <button id="closeMemoryModalBtn" class="modal-close">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="memoryDetailContent">
+            <!-- Memory details will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AURA — Futuristic Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="orb"></div>
+        <h1>AURA</h1>
+      </div>
+      <div class="controls">
+        <button id="resetBtn">⟳ Reset</button>
+        <button id="prefsBtn">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Left Panel -->
+      <section class="left-panel">
+        <div class="memory-card">
+          <h3>Memory</h3>
+          <div id="memoryList">No memories yet.</div>
+        </div>
+        <div class="quick-actions">
+          <button data-cmd="time">⏰ Time</button>
+          <button data-cmd="list notes">📝 Notes</button>
+          <button data-cmd="joke">😂 Joke</button>
+          <button data-cmd="open youtube">▶️ YouTube</button>
+        </div>
+      </section>
+
+      <!-- Chat Panel -->
+      <section class="chat-panel">
+        <div id="chatContainer" class="chat"></div>
+
+        <div class="composer">
+          <input id="userInput" placeholder="Type or press 🎙️ to speak..." />
+          <button id="sendBtn">Send</button>
+          <button id="talkBtn">🎙️</button>
+        </div>
+
+        <div id="wave" class="wave"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Offline-first • Memory-enabled • Built by Vignan</small>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

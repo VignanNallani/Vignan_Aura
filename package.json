@@ -1,0 +1,49 @@
+{
+  "name": "vignan_aura",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "description": "AURA - AI Voice Assistant by Vignan",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node db/migrate.js",
+    "migrate:embeddings": "node db/migrate_embedding_dim.js",
+    "reembed": "node scripts/reembedMemories.js",
+    "backfill": "node scripts/backfillTags.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.3.1",
+    "express-validator": "^7.3.1",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.10.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "node-fetch": "^3.3.2",
+    "openai": "^4.104.0",
+    "pg": "^8.20.0",
+    "pino": "^10.3.1",
+    "socket.io": "^4.8.3",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "keywords": [
+    "AI",
+    "Voice Assistant",
+    "AURA",
+    "Vignan"
+  ],
+  "author": "Vignan Naidu Nallani",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

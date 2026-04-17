@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AURA — Your Second Brain</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Connection Status -->
+    <div id="connectionStatus" class="connection-status offline">
+      <div class="status-dot"></div>
+      <span>Offline</span>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-content">
+        <div class="aura-logo-loading">
+          <div class="logo-circle"></div>
+          <span class="logo-text">A</span>
+        </div>
+        <p>Initializing memory layer...</p>
+      </div>
+    </div>
+
+    <!-- Demo Banner -->
+    <div id="demoBanner" class="demo-banner" style="display: none;">
+      <div class="banner-content">
+        <span>🧠 AURA Beta — Your AI memory layer. Never forget a meeting, idea, or decision.</span>
+        <div class="banner-actions">
+          <button id="watchDemoBtn" class="banner-btn">Watch Demo</button>
+          <button id="dismissBannerBtn" class="banner-close">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="authScreen" class="auth-screen">
+      <div class="auth-card">
+        <div class="brand">
+          <div class="aura-logo">
+            <div class="logo-circle"></div>
+            <span class="logo-text">A</span>
+          </div>
+          <h1>AURA</h1>
+          <p>Your second brain. Always listening.</p>
+        </div>
+        
+        <!-- Auth Toggle -->
+        <div class="auth-toggle">
+          <button id="loginToggleBtn" class="toggle-btn active">Login</button>
+          <button id="registerToggleBtn" class="toggle-btn">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Email" required />
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <input type="password" name="password" placeholder="Password" required />
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="auth-submit">
+            <span class="btn-text">Login</span>
+            <div class="btn-spinner" style="display: none;"></div>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" style="display: none;">
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Full Name" required />
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder="Email" required />
+            <span class="form-error"></span>
+          </div>
+          <div class="form-group">
+            <input type="password" name="password" placeholder="Password" required />
+            <span class="form-error"></span>
+          </div>
+          <button type="submit" class="auth-submit">
+            <span class="btn-text">Create Account</span>
+            <div class="btn-spinner" style="display: none;"></div>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Chat Screen -->
+    <div id="chatScreen" class="chat-screen" style="display: none;">
+      <!-- Left Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <div class="aura-logo">
+            <div class="logo-circle"></div>
+            <span class="logo-text">A</span>
+          </div>
+          <h2>AURA</h2>
+        </div>
+
+        <div class="user-profile">
+          <div class="user-avatar" id="userAvatar"></div>
+          <div class="user-info">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-status">● Online</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-page="chat">
+            <span class="nav-icon">💬</span>
+            Chat
+          </a>
+          <a href="dashboard.html" class="nav-item" data-page="dashboard">
+            <span class="nav-icon">📊</span>
+            Dashboard
+          </a>
+          <a href="#" class="nav-item" data-page="settings">
+            <span class="nav-icon">⚙️</span>
+            Settings
+          </a>
+        </nav>
+
+        <div class="recent-memories">
+          <h3>Recent Memories</h3>
+          <div id="recentMemoriesList" class="memories-list">
+            <!-- Memory cards will be inserted here -->
+          </div>
+          <button id="viewAllMemoriesBtn" class="view-all-btn">View All</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="signOutBtn" class="sign-out-btn">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Main Chat Area -->
+      <div class="chat-main">
+        <div class="chat-header">
+          <h1>AURA</h1>
+          <div class="header-actions">
+            <button id="openDashboardBtn" class="header-btn">Open Dashboard</button>
+            <div class="connection-indicator" id="connectionIndicator">
+              <div class="status-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+          <!-- Empty State -->
+          <div id="emptyState" class="empty-state">
+            <div class="aura-logo">
+              <div class="logo-circle"></div>
+              <span class="logo-text">A</span>
+            </div>
+            <h2>What's on your mind?</h2>
+            <div class="example-prompts">
+              <button class="prompt-chip" data-prompt="What did I say about my project?">
+                What did I say about my project?
+              </button>
+              <button class="prompt-chip" data-prompt="Remind me what's important this week">
+                Remind me what's important this week
+              </button>
+              <button class="prompt-chip" data-prompt="What do I know about Sarah?">
+                What do I know about Sarah?
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages will be inserted here -->
+        </div>
+
+        <div class="chat-input-container">
+          <div class="input-wrapper">
+            <textarea 
+              id="messageInput" 
+              class="message-input" 
+              placeholder="Tell AURA anything..."
+              rows="1"
+              maxlength="2000"
+            ></textarea>
+            <button id="voiceBtn" class="voice-btn">
+              🎤
+            </button>
+            <button id="sendBtn" class="send-btn" disabled>
+              →
+            </button>
+          </div>
+          <div class="input-hint">AURA remembers everything you share</div>
+        </div>
+      </div>
+
+      <!-- Right Memory Panel -->
+      <div class="memory-panel" id="memoryPanel">
+        <div class="panel-header">
+          <h3>Live Memory Feed</h3>
+          <span class="memory-count" id="memoryCount">0</span>
+          <button id="togglePanelBtn" class="panel-toggle">◀</button>
+        </div>
+        <div class="memories-feed" id="memoriesFeed">
+          <!-- Live memories will appear here -->
+        </div>
+        <button id="viewAllMemoriesPanelBtn" class="view-all-btn">View All</button>
+      </div>
+    </div>
+
+    <!-- Voice Recording Overlay -->
+    <div id="voiceOverlay" class="voice-overlay" style="display: none;">
+      <div class="recording-container">
+        <div class="waveform">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+        <p>Listening...</p>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" style="display: none;">
+      <div class="modal-overlay"></div>
+      <div class="modal-content settings-modal">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button id="closeSettingsBtn" class="modal-close">×</button>
+        </div>
+        <div class="modal-body">
+          <!-- Voice Settings -->
+          <div class="settings-section">
+            <h3>Voice</h3>
+            <div class="setting-item">
+              <label>Voice</label>
+              <select id="voiceSelect">
+                <option value="default">Default</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="voiceAutoplay">
+                Auto-play responses
+              </label>
+            </div>
+          </div>
+
+          <!-- Memory Settings -->
+          <div class="settings-section">
+            <h3>Memory</h3>
+            <div class="setting-item">
+              <label>
+                <input type="checkbox" id="proactiveRecall">
+                Proactive recall
+              </label>
+            </div>
+            <div class="setting-item">
+              <label>Minimum importance to recall</label>
+              <input type="range" id="importanceThreshold" min="1" max="5" value="2">
+              <div class="range-value" id="importanceValue">2</div>
+            </div>
+          </div>
+
+          <!-- Account Settings -->
+          <div class="settings-section">
+            <h3>Account</h3>
+            <div class="setting-item">
+              <label>Name</label>
+              <input type="text" id="displayName" readonly>
+            </div>
+            <div class="setting-item">
+              <label>Email</label>
+              <input type="email" id="displayEmail" readonly>
+            </div>
+            <button class="btn-secondary">Change Password</button>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="settings-section danger-zone">
+            <h3>Danger Zone</h3>
+            <button id="clearMemoriesBtn" class="btn-danger">Clear All Memories</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+          <button id="resetSettingsBtn" class="btn-secondary">Reset to Defaults</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Onboarding Tooltips -->
+    <div id="onboardingTooltips" class="onboarding-tooltips" style="display: none;">
+      <div class="tooltip" id="inputTooltip" style="display: none;">
+        <div class="tooltip-arrow"></div>
+        <div class="tooltip-content">
+          <p>Tell AURA anything — it remembers everything</p>
+        </div>
+      </div>
+      <div class="tooltip" id="voiceTooltip" style="display: none;">
+        <div class="tooltip-arrow"></div>
+        <div class="tooltip-content">
+          <p>Use your voice</p>
+        </div>
+      </div>
+      <div class="tooltip" id="sidebarTooltip" style="display: none;">
+        <div class="tooltip-arrow"></div>
+        <div class="tooltip-content">
+          <p>Your memories appear here</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

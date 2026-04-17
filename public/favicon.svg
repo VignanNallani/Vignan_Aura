@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <style>
+      @keyframes glow {
+        0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px #6366f1); }
+        50% { opacity: 0.8; filter: drop-shadow(0 0 8px #6366f1); }
+      }
+      .aura-circle { animation: glow 2s ease-in-out infinite; }
+    </style>
+  </defs>
+  <!-- Dark background -->
+  <rect width="32" height="32" fill="#070712" rx="4"/>
+  <!-- Glowing indigo circle -->
+  <circle cx="16" cy="16" r="12" fill="#6366f1" class="aura-circle"/>
+  <!-- 'A' text inside -->
+  <text x="16" y="22" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="bold" fill="#070712" text-anchor="middle">A</text>
+</svg>

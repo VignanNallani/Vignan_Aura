@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  aura_db:
+    image: pgvector/pgvector:pg16
+    container_name: aura_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aura_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5434:5432"
+    volumes:
+      - aura_db_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - ./docker/pg_hba.conf:/etc/postgresql/pg_hba.conf
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d aura_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aura_network
+
+volumes:
+  aura_db_data:
+    driver: local
+
+networks:
+  aura_network:
+    driver: bridge
