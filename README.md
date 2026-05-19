@@ -244,8 +244,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Contact
 
 **Vignan Naidu Nallani**
-- GitHub: [@vikasnallani](https://github.com/vikasnallani)
-- Project Link: [https://github.com/vikasnallani/vignan_aura](https://github.com/vikasnallani/vignan_aura)
+- GitHub: [@vignannallani](https://github.com/vignannallani)
+- Project Link: [https://github.com/vignannallani/vignan_aura](https://github.com/vignannallani/vignan_aura)
 
 ---
 
@@ -253,6 +253,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **⭐ If this project helped you, please give it a star!**
 
-Made with ❤️ by [Vignan Naidu Nallani](https://github.com/vikasnallani)
+Made with ❤️ by [Vignan Naidu Nallani](https://github.com/vignannallani)
 
 </div>
